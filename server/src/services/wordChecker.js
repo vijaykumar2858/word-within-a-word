@@ -1,22 +1,8 @@
+// Responsibility: Game validation and scoring logic
+
 import { dictionary } from "./wordList.js";
 
-const mainWord = "Phone";
-const normalizedMainWord = mainWord.toLowerCase();
-const words = [
-  "SMART",
-  "SMART",
-  "A",
-  "A",
-  "XYZ",
-  "XYZ",
-  "PHONE",
-  "SHONE",
-  "ART",
-  "smart",
-  "ONE",
-];
-
-function isWordValid(word) {
+export function isWordValid(word) {
   if (dictionary.has(word)) {
     return {
       valid: true,
@@ -29,7 +15,7 @@ function isWordValid(word) {
   };
 }
 
-function validateWord(word, duplicateWords) {
+function validateWord(word, duplicateWords, normalizedMainWord) {
   const normalizedWord = word.toLowerCase();
 
   // Check minimum length
@@ -69,7 +55,6 @@ function validateWord(word, duplicateWords) {
       message: "You have already submitted this word.",
     };
   }
-  // console.log("Set is ", duplicateWords);
   duplicateWords.add(normalizedWord);
 
   return {
@@ -88,13 +73,11 @@ function countScore(result, final) {
   }
   const add = final.filter((obj, index) => obj.valid);
   score += add.length;
-  // console.log("score:", score);
   return score;
 }
 
-// console.log(result);
-
-function checkTurn() {
+export function checkTurn(mainWord, words) {
+  const normalizedMainWord = mainWord.toLowerCase();
   const duplicateWords = new Set();
   const result = isWordValid(normalizedMainWord);
 
@@ -109,12 +92,9 @@ function checkTurn() {
   }
 
   const final = words.map((word) => {
-    const success = validateWord(word, duplicateWords);
-    // console.log(success);
+    const success = validateWord(word, duplicateWords, normalizedMainWord);
     return success;
   });
-
-  // console.log(final);
 
   const totalscore = countScore(result, final);
 
@@ -126,6 +106,3 @@ function checkTurn() {
     results: final,
   };
 }
-
-const finalResult = checkTurn();
-console.log(finalResult);
