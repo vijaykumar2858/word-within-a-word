@@ -1,9 +1,7 @@
 import { dictionary } from "./wordList.js";
 
-const mainWord = "smartphone";
+const mainWord = "Phone";
 const normalizedMainWord = mainWord.toLowerCase();
-// const words = ["SMART", "NE", "SMART", "NE", "ART", "A", "A"];
-// const words = ["SMART", "SMART", "A", "A"];
 const words = [
   "SMART",
   "SMART",
@@ -31,12 +29,7 @@ function isWordValid(word) {
   };
 }
 
-const result = isWordValid(normalizedMainWord);
-// console.log(result);
-
-const duplicateWords = new Set();
-
-function validateWord(word) {
+function validateWord(word, duplicateWords) {
   const normalizedWord = word.toLowerCase();
 
   // Check minimum length
@@ -76,7 +69,7 @@ function validateWord(word) {
       message: "You have already submitted this word.",
     };
   }
-  console.log("Set is ", duplicateWords);
+  // console.log("Set is ", duplicateWords);
   duplicateWords.add(normalizedWord);
 
   return {
@@ -87,10 +80,52 @@ function validateWord(word) {
   };
 }
 
-const final = words.map((word) => {
-  const success = validateWord(word);
-  console.log(success);
-  return success;
-});
+function countScore(result, final) {
+  let score = 0;
 
-console.log(final);
+  if (result.valid) {
+    score++;
+  }
+  const add = final.filter((obj, index) => obj.valid);
+  score += add.length;
+  // console.log("score:", score);
+  return score;
+}
+
+// console.log(result);
+
+function checkTurn() {
+  const duplicateWords = new Set();
+  const result = isWordValid(normalizedMainWord);
+
+  if (!result.valid) {
+    return {
+      valid: false,
+      reason: "word_not_found",
+      message: "Invalid main word. Please enter a valid English word.",
+      score: 0,
+      results: [],
+    };
+  }
+
+  const final = words.map((word) => {
+    const success = validateWord(word, duplicateWords);
+    // console.log(success);
+    return success;
+  });
+
+  // console.log(final);
+
+  const totalscore = countScore(result, final);
+
+  return {
+    valid: true,
+    reason: null,
+    message: "Turn validated successfully.",
+    score: totalscore,
+    results: final,
+  };
+}
+
+const finalResult = checkTurn();
+console.log(finalResult);
