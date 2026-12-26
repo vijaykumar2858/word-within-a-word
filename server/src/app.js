@@ -14,11 +14,17 @@ app.use(
 
 app.use(express.json());
 
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    message: "Word game API is running",
+  });
+});
+
 app.use("/api/game", gameRoutes);
 
 // Catch-all for undefined routes
 app.use(routeNotFound);
-
 
 app.use(errorHandling);
 export default app;
