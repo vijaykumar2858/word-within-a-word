@@ -3,7 +3,8 @@
 import { dictionary } from "./wordList.js";
 
 export function isWordValid(word) {
-  if (dictionary.has(word)) {
+  const normalizedWord = word.toLowerCase();
+  if (dictionary.has(normalizedWord)) {
     return {
       valid: true,
       reason: null,
@@ -37,6 +38,16 @@ function validateWord(word, duplicateWords, normalizedMainWord) {
       message: "This word is not in our English dictionary.",
     };
 
+  // check Main-word exclusion.
+  if (normalizedMainWord === normalizedWord) {
+    return {
+      word: word,
+      valid: false,
+      reason: "main_word_not_allowed",
+      message: "You cannot submit main word.",
+    };
+  }
+
   // Check consecutive-letter occurrence.
   if (!normalizedMainWord.includes(normalizedWord))
     return {
@@ -46,7 +57,7 @@ function validateWord(word, duplicateWords, normalizedMainWord) {
       message: "The letters must appear consecutively in the main word.",
     };
 
-  // Check whether it already exists in the Set.
+  // Check Duplicate detection
   if (duplicateWords.has(normalizedWord)) {
     return {
       word: word,
@@ -55,6 +66,8 @@ function validateWord(word, duplicateWords, normalizedMainWord) {
       message: "You have already submitted this word.",
     };
   }
+
+  // Add valid word to duplicate Set.
   duplicateWords.add(normalizedWord);
 
   return {

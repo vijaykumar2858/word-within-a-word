@@ -19,7 +19,5 @@ export const dictionary = await mergeWordFiles(
   "data/additions.txt",
 );
 
-// console.log(`Total unique words: ${dictionary.size}`);
-// console.log(dictionary.has("xyzpqr")); // true or false
 
 
