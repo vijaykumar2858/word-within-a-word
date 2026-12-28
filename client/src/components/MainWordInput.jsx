@@ -7,6 +7,7 @@ const MainWordInput = (props) => {
     submittedMainWord,
     setSubmittedMainWord,
     setIsSubmitted,
+    isDone,
   } = props;
   const [mainWordError, setMainWordError] = useState("");
 
@@ -33,6 +34,7 @@ const MainWordInput = (props) => {
             type="text"
             placeholder="Enter Main Word"
             value={mainWord}
+            disabled={isDone}
             onChange={(e) => {
               setMainWord(e.target.value);
               if (mainWordError) setMainWordError("");
@@ -45,7 +47,9 @@ const MainWordInput = (props) => {
             </>
           )}
         </div>
-        <button type="submit">Submit</button>
+        <button type="submit" disabled={isDone}>
+          Submit
+        </button>
       </form>
     </>
   );

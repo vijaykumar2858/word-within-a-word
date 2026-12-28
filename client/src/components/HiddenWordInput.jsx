@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-const HiddenWordInput = ({ submittedMainWord }) => {
+const HiddenWordInput = (props) => {
+  const { submittedMainWord, isDone, setIsDone } = props;
   const [words, setWords] = useState([]);
   const [hiddenWord, setHiddenWord] = useState("");
   const [hiddenWordError, setHiddenWordError] = useState("");
@@ -28,6 +29,7 @@ const HiddenWordInput = ({ submittedMainWord }) => {
             id="hiddenWord"
             value={hiddenWord}
             placeholder="Enter hidden word"
+            disabled={isDone}
             onChange={(e) => {
               setHiddenWord(e.target.value);
               if (hiddenWordError) setHiddenWordError("");
@@ -36,7 +38,9 @@ const HiddenWordInput = ({ submittedMainWord }) => {
 
           {hiddenWordError && <p>{hiddenWordError}</p>}
         </div>
-        <button type="submit">Submit</button>
+        <button type="submit" disabled={isDone}>
+          Submit
+        </button>
         <div>
           <h6>Main word: {submittedMainWord}</h6>
           <h6>Submitted Words: </h6>
@@ -49,6 +53,8 @@ const HiddenWordInput = ({ submittedMainWord }) => {
           </section>
         </div>
       </form>
+      <button onClick={(e) => setIsDone(true)}>Done</button>
+      {isDone && <p> Turn Completed!</p>}
     </>
   );
 };

@@ -9,6 +9,7 @@ function App() {
   const [mainWord, setMainWord] = useState("");
   const [submittedMainWord, setSubmittedMainWord] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
     async function healthCheck() {
@@ -40,10 +41,15 @@ function App() {
             setSubmittedMainWord={setSubmittedMainWord}
             isSubmitted={isSubmitted}
             setIsSubmitted={setIsSubmitted}
+            isDone={isDone}
           />
 
           {isSubmitted && (
-            <HiddenWordInput submittedMainWord={submittedMainWord} />
+            <HiddenWordInput
+              submittedMainWord={submittedMainWord}
+              isDone={isDone}
+              setIsDone={setIsDone}
+            />
           )}
         </>
       )}
