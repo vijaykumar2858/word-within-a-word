@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { checkHealth } from "./api/gameApi.js";
+import MainWordInput from "./components/MainWordInput.jsx";
 
 function App() {
   const [response, setResponse] = useState({});
@@ -23,9 +24,13 @@ function App() {
       {error && <p>{error}</p>}
 
       {!error && (
-        <div>
-          {response.status} {response.message}
-        </div>
+        <>
+          <div>
+            {response.status} {response.message}
+          </div>
+
+          <MainWordInput />
+        </>
       )}
     </div>
   );
