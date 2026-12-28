@@ -1,7 +1,13 @@
 import { useState } from "react";
 
-const MainWordInput = () => {
-  const [mainWord, setMainWord] = useState("");
+const MainWordInput = (props) => {
+  const {
+    mainWord,
+    setMainWord,
+    submittedMainWord,
+    setSubmittedMainWord,
+    setIsSubmitted,
+  } = props;
   const [mainWordError, setMainWordError] = useState("");
 
   function mainWordInput(e) {
@@ -11,6 +17,10 @@ const MainWordInput = () => {
       setMainWordError("Main word cannot be empty");
       return;
     }
+
+    setSubmittedMainWord(mainWord);
+    setIsSubmitted(true);
+    setMainWord("");
   }
 
   return (
@@ -29,7 +39,11 @@ const MainWordInput = () => {
             }}
           />
 
-          {mainWordError && <p>{mainWordError}</p>}
+          {mainWordError && (
+            <>
+              <p>{mainWordError}</p>
+            </>
+          )}
         </div>
         <button type="submit">Submit</button>
       </form>

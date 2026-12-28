@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
 import { checkHealth } from "./api/gameApi.js";
 import MainWordInput from "./components/MainWordInput.jsx";
+import HiddenWordInput from "./components/HiddenWordInput.jsx";
 
 function App() {
   const [response, setResponse] = useState({});
   const [error, setError] = useState("");
+  const [mainWord, setMainWord] = useState("");
+  const [submittedMainWord, setSubmittedMainWord] = useState("");
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
     async function healthCheck() {
@@ -29,7 +33,18 @@ function App() {
             {response.status} {response.message}
           </div>
 
-          <MainWordInput />
+          <MainWordInput
+            mainWord={mainWord}
+            setMainWord={setMainWord}
+            submittedMainWord={submittedMainWord}
+            setSubmittedMainWord={setSubmittedMainWord}
+            isSubmitted={isSubmitted}
+            setIsSubmitted={setIsSubmitted}
+          />
+
+          {isSubmitted && (
+            <HiddenWordInput submittedMainWord={submittedMainWord} />
+          )}
         </>
       )}
     </div>
