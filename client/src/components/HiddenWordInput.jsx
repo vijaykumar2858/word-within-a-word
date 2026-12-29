@@ -1,8 +1,7 @@
 import { useState } from "react";
 
 const HiddenWordInput = (props) => {
-  const { submittedMainWord, isDone, setIsDone } = props;
-  const [words, setWords] = useState([]);
+  const { submittedMainWord, isDone, setIsDone,words, setWords } = props;
   const [hiddenWord, setHiddenWord] = useState("");
   const [hiddenWordError, setHiddenWordError] = useState("");
 

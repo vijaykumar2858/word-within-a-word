@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { checkHealth } from "./api/gameApi.js";
+import { checkHealth, checkTurn } from "./api/gameApi.js";
 import MainWordInput from "./components/MainWordInput.jsx";
 import HiddenWordInput from "./components/HiddenWordInput.jsx";
 
@@ -8,9 +8,15 @@ function App() {
   const [error, setError] = useState("");
   const [mainWord, setMainWord] = useState("");
   const [submittedMainWord, setSubmittedMainWord] = useState("");
+  const [words, setWords] = useState([]);
   // Show/Hide hidden-word input.
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isDone, setIsDone] = useState(false);
+  const [turnResults, setTurnResults] = useState([]);
+  const [score, setScore] = useState(0);
+  const [turnValidation, setTurnValidation] = useState(false);
+  const [turnError, setTurnError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     async function healthCheck() {
@@ -24,6 +30,44 @@ function App() {
 
     healthCheck();
   }, []);
+
+  useEffect(() => {
+    console.log("Effect executed:", {
+      isDone,
+      submittedMainWord,
+      words,
+    });
+    async function callCheckTurn() {
+      setIsLoading(true);
+      try {
+        const result = await checkTurn({
+          mainWord: submittedMainWord,
+          words: words,
+        });
+        console.log("Result is :", result);
+
+        if (result.valid) {
+          setScore(result.score);
+          setTurnResults(result.results);
+          setTurnValidation(true);
+        } else {
+          setTurnError(result.message);
+          setTurnValidation(false);
+        }
+        return;
+      } catch (error) {
+        setTurnError("Unable to connect to the server. Please try again.");
+        setTurnValidation(false);
+        console.log(error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    if (isDone === true) {
+      callCheckTurn();
+    }
+  }, [isDone, words, submittedMainWord]);
 
   return (
     <div>
@@ -48,10 +92,37 @@ function App() {
           {isSubmitted && (
             <HiddenWordInput
               submittedMainWord={submittedMainWord}
+              words={words}
+              setWords={setWords}
               isDone={isDone}
               setIsDone={setIsDone}
-              
             />
+          )}
+
+          {turnValidation && <h1> YOUR FINAL SCORE {score} </h1>}
+
+          {turnResults.length !== 0 && (
+            <section>
+              <h1>Word Validation Results</h1>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Word</th>
+                    <th>Status</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {turnResults.map((obj, index) => (
+                    <tr key={index}>
+                      <td>{obj.word}</td>
+                      <td>{obj.valid ? "Valid" : "Invalid"}</td>
+                      <td>{obj.message}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
           )}
         </>
       )}
