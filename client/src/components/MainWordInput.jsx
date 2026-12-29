@@ -22,13 +22,13 @@ const MainWordInput = (props) => {
 
     try {
       const result = await checkMainWord({ word: mainWord });
-      console.log("Result is :", result);
-
+      console.log("API result:", result);
+      console.log("Message:", result.message);
       if (result.valid) {
         setSubmittedMainWord(mainWord);
         setIsSubmitted(true);
       } else {
-        setMainWordError(result.reason);
+        setMainWordError(result.message);
         setIsSubmitted(false);
         setSubmittedMainWord("");
       }

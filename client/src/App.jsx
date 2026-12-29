@@ -24,7 +24,10 @@ function App() {
         const data = await checkHealth();
         setResponse(data);
       } catch (error) {
-        setError("Unable to connect to the server. Please try again.");
+        setError(
+          "Unable to connect to the server. Please check your connection and try again.",
+        );
+        console.log(error);
       }
     }
 
@@ -36,7 +39,7 @@ function App() {
       setIsLoading(true);
       setTurnValidation(false);
       setTurnError("");
-      
+
       try {
         const result = await checkTurn({
           mainWord: submittedMainWord,
@@ -54,7 +57,17 @@ function App() {
         }
         return;
       } catch (error) {
-        setTurnError("Unable to connect to the server. Please try again.");
+        if (error.message.includes("HTTP error!")) {
+          // HTTP error : fetch() succeeds, but response such as HTTP 500 or 404.
+          setTurnError(
+            "Unable to validate your words. Something went wrong. Please try again.",
+          );
+        } else {
+          // Network error: fetch() fails, when backend is unreachable.
+          setTurnError(
+            "Unable to connect to the server. Please check your connection and try again.",
+          );
+        }
         setTurnValidation(false);
         console.log(error);
       } finally {
@@ -100,6 +113,8 @@ function App() {
           )}
 
           {isLoading && "Validating your words... Please wait."}
+
+          {!isLoading && turnError && <p>{turnError}</p>}
 
           {!isLoading && turnValidation && <h1>YOUR FINAL SCORE {score}</h1>}
 
