@@ -32,13 +32,11 @@ function App() {
   }, []);
 
   useEffect(() => {
-    console.log("Effect executed:", {
-      isDone,
-      submittedMainWord,
-      words,
-    });
     async function callCheckTurn() {
       setIsLoading(true);
+      setTurnValidation(false);
+      setTurnError("");
+      
       try {
         const result = await checkTurn({
           mainWord: submittedMainWord,
@@ -87,6 +85,7 @@ function App() {
             isSubmitted={isSubmitted}
             setIsSubmitted={setIsSubmitted}
             isDone={isDone}
+            isLoading={isLoading}
           />
 
           {isSubmitted && (
@@ -96,12 +95,15 @@ function App() {
               setWords={setWords}
               isDone={isDone}
               setIsDone={setIsDone}
+              isLoading={isLoading}
             />
           )}
 
-          {turnValidation && <h1> YOUR FINAL SCORE {score} </h1>}
+          {isLoading && "Validating your words... Please wait."}
 
-          {turnResults.length !== 0 && (
+          {!isLoading && turnValidation && <h1>YOUR FINAL SCORE {score}</h1>}
+
+          {!isLoading && turnValidation && turnResults.length !== 0 && (
             <section>
               <h1>Word Validation Results</h1>
               <table>
