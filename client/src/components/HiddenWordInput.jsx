@@ -53,7 +53,9 @@ const HiddenWordInput = (props) => {
           </section>
         </div>
       </form>
-      <button onClick={(e) => setIsDone(true)}>Done</button>
+      <button type="button" onClick={(e) => setIsDone(true)}>
+        Done
+      </button>
       {isDone && <p> Turn Completed!</p>}
     </>
   );

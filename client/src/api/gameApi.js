@@ -22,3 +22,23 @@ export async function checkHealth() {
 
   return response;
 }
+
+export async function checkMainWord(wordData) {
+  const response = await apiRequest(
+    `${API_BASE_URL}/api/game/main-word/check`,
+    "POST",
+    wordData,
+  );
+
+  return response;
+}
+
+export async function checkTurn(turnData) {
+  const response = await apiRequest(
+    `${API_BASE_URL}/api/game/turn/check`,
+    "POST",
+    turnData,
+  );
+
+  return response;
+}

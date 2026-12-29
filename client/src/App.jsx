@@ -8,6 +8,7 @@ function App() {
   const [error, setError] = useState("");
   const [mainWord, setMainWord] = useState("");
   const [submittedMainWord, setSubmittedMainWord] = useState("");
+  // Show/Hide hidden-word input.
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isDone, setIsDone] = useState(false);
 
@@ -49,6 +50,7 @@ function App() {
               submittedMainWord={submittedMainWord}
               isDone={isDone}
               setIsDone={setIsDone}
+              
             />
           )}
         </>

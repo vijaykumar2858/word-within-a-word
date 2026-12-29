@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { checkMainWord } from "../api/gameApi.js";
 
 const MainWordInput = (props) => {
   const {
@@ -6,12 +7,13 @@ const MainWordInput = (props) => {
     setMainWord,
     submittedMainWord,
     setSubmittedMainWord,
+    isSubmitted,
     setIsSubmitted,
     isDone,
   } = props;
   const [mainWordError, setMainWordError] = useState("");
 
-  function mainWordInput(e) {
+  async function mainWordInput(e) {
     e.preventDefault();
 
     if (!mainWord.trim()) {
@@ -19,9 +21,27 @@ const MainWordInput = (props) => {
       return;
     }
 
-    setSubmittedMainWord(mainWord);
-    setIsSubmitted(true);
-    setMainWord("");
+    try {
+      const result = await checkMainWord({ word: mainWord });
+      console.log("Result is :", result);
+
+      if (result.valid) {
+        setSubmittedMainWord(mainWord);
+        setIsSubmitted(true);
+      } else {
+        setMainWordError(result.reason);
+        setIsSubmitted(false);
+        setSubmittedMainWord("");
+      }
+      return;
+    } catch (error) {
+      setMainWordError("Unable to connect to the server. Please try again.");
+      setIsSubmitted(false);
+      setSubmittedMainWord("");
+      console.log(error);
+    } finally {
+      setMainWord("");
+    }
   }
 
   return (
@@ -34,7 +54,7 @@ const MainWordInput = (props) => {
             type="text"
             placeholder="Enter Main Word"
             value={mainWord}
-            disabled={isDone}
+            disabled={isSubmitted}
             onChange={(e) => {
               setMainWord(e.target.value);
               if (mainWordError) setMainWordError("");
@@ -47,7 +67,7 @@ const MainWordInput = (props) => {
             </>
           )}
         </div>
-        <button type="submit" disabled={isDone}>
+        <button type="submit" disabled={isSubmitted}>
           Submit
         </button>
       </form>
