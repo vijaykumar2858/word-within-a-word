@@ -8,11 +8,13 @@ export function isWordValid(word) {
     return {
       valid: true,
       reason: null,
+      message: null,
     };
   }
   return {
     valid: false,
     reason: "word_not_found",
+    message: "This word was not found in our English dictionary.",
   };
 }
 
